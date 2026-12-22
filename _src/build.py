@@ -205,8 +205,19 @@ MENU = [
     ("/ilceler/", "İlçeler"),
 ]
 
+def tur_aciklama(t):
+    """Tür sayfası meta description'ı: hedef kelime ("İstanbul {tür} kiralama") 2 kez, <=160."""
+    kisa, oz = D.TUR_ACIKLAMA[t["slug"]]
+    for son in ("kurulum ve söküm dahil", "kurulum, söküm dahil"):
+        d = f"İstanbul {kisa} kiralama: {oz}. İstanbul {kisa} kiralamada {son}: {S['tel']}"
+        if len(d) <= 160:
+            return d
+    raise AssertionError((t["slug"], len(d)))
+
 def head(baslik, aciklama, yol, schema=""):
     kanonik = ALAN + yol
+    # SEO kuralı: description düz cümle, en çok 160 karakter (kirp ile kesilip telefonun yarım kalması yaşandı)
+    assert len(aciklama) <= 160 and "?" not in aciklama, (yol, len(aciklama), aciklama)
     ac = kirp(aciklama)
     return f"""<!DOCTYPE html>
 <html lang="tr">
@@ -953,8 +964,10 @@ def ilce_sayfasi(i):
     komsular = [ILCE[k] for k in KOMSU.get(i["slug"], []) if k in ILCE]
     sorular = ilce_sss(i)
     baslik = f"{ad} İskele Kiralama ve Cephe İskelesi | {S['marka']}"
-    aciklama = (f"{ad} genelinde cephe iskelesi kiralama, kurulum ve söküm. Keşifle net ölçü, "
-                f"aylık kira, {S['merkez_ilce']} merkezli ekip. {S['tel']}")
+    aciklama = next(d for d in (
+        f"{ad} iskele kiralama: cephe iskelesi kurulum ve söküm, keşifle net ölçü; günlük, haftalık, aylık kira. {ad} iskele kiralama için arayın: {S['tel']}",
+        f"{ad} iskele kiralama: cephe iskelesi kurulum ve söküm, keşifle net ölçü; günlük, haftalık, aylık kira. {ad} iskele kiralama: {S['tel']}",
+    ) if len(d) <= 160)
 
     sema = (isletme_semasi(ad) + sss_semasi(sorular) +
             ldj({"@context": "https://schema.org", "@type": "Service",
@@ -1230,7 +1243,7 @@ def tur_sayfasi(t):
     baslik = h1
     if len(baslik) > 70:
         baslik = f"İstanbul {t['ad']} Kiralama | {S['marka']}"
-    aciklama = f"{t['ozet']} İstanbul genelinde kurulum ve söküm dahil. {S['tel']}"
+    aciklama = tur_aciklama(t)
     sema = (isletme_semasi() + sss_semasi(sorular) +
             ldj({"@context": "https://schema.org", "@type": "Service",
                  "serviceType": t["ad"], "name": t["h1"],
@@ -1381,8 +1394,8 @@ def referans_bolum(baslik, liste, giris=None, tumu=True):
 def referanslar_sayfasi():
     yol = "/referanslarimiz/"
     baslik = f"Referanslarımız — {S['marka']} | İstanbul İskele Kiralama"
-    aciklama = ("Deha İskele'nin İstanbul'da kurduğu iskelelerden örnekler: cephe, mantolama, çatı ve "
-                "endüstriyel iskele işlerimizin fotoğrafları ve kısa açıklamaları.")
+    aciklama = ("Deha İskele referansları: İstanbul'da kurduğumuz cephe, mantolama, çatı ve endüstriyel "
+                "iskelelerden fotoğraflar. Deha İskele referansları kısa açıklamalarıyla.")
     if REF:
         ic = (f'<section class="bol referanslar"><div class="kap">'
               f'<div class="ref-izgara">{"".join(referans_kart(r, "h2") for r in REF)}</div></div></section>')
@@ -1417,8 +1430,8 @@ def anasayfa():
     # Google sonuçlarında çıkacak başlık (kullanıcı 2026-09-01'de bu biçimi istedi).
     # H1 ile birebir aynı tutuldu ki SERP ile sayfa arasında kopukluk olmasın.
     baslik = "İstanbul İskele Kiralama - Deha İskele"
-    aciklama = ("İstanbul'un tüm ilçelerinde cephe iskelesi kiralama, kurulum ve söküm. "
-                "Keşifle net ölçü, aylık kira. Eyüpsultan merkezli ekip: " + S["tel"])
+    aciklama = ("İstanbul iskele kiralama: 39 ilçede cephe iskelesi kurulum ve söküm, keşifle net ölçü. "
+                "İstanbul iskele kiralama için Eyüpsultan merkezli ekip: " + S["tel"])
     sema = (isletme_semasi() + sss_semasi(ANA_SSS) +
             ldj({"@context": "https://schema.org", "@type": "WebSite",
                  "name": S["marka"], "url": ALAN + "/",
@@ -1771,7 +1784,7 @@ def rehber_sayfasi(r):
     yol = f'/{r["slug"]}/'
     govde, sorular = REHBER_ICERIK[r["slug"]]()
     baslik = f"{r['h1']} | {S['marka']}"
-    aciklama = r["ozet"]
+    aciklama = D.REHBER_ACIKLAMA[r["slug"]]
     sema = (isletme_semasi() + sss_semasi(sorular) +
             ldj({"@context": "https://schema.org", "@type": "Article",
                  "headline": r["h1"], "description": kirp(r["ozet"]),
@@ -1866,8 +1879,8 @@ HAKKIMIZDA_SSS = [
 def hakkimizda_sayfasi():
     yol = "/hakkimizda/"
     baslik = f"Hakkımızda — {S['marka']} | İstanbul İskele Kiralama"
-    aciklama = ("Deha İskele: 10 yılı aşkın deneyimle İstanbul genelinde iskele kiralama, "
-                "kurulum ve söküm. 18 iskele sistemi, sigorta güvencesi, 7/24 teknik destek.")
+    aciklama = ("Deha İskele: 10 yılı aşkın deneyimle İstanbul'da iskele kiralama, kurulum ve söküm. "
+                "Deha İskele'de 18 iskele sistemi, sigorta güvencesi, 7/24 teknik destek.")
     sema = (isletme_semasi() + sss_semasi(HAKKIMIZDA_SSS) +
             ldj({"@context": "https://schema.org", "@type": "AboutPage",
                  "name": baslik, "url": ALAN + yol,
@@ -1965,8 +1978,8 @@ ILCELER_SSS = [
 def ilceler_sayfasi():
     yol = "/ilceler/"
     h1 = f"İstanbul İlçeleri İskele Kiralama - {S['marka']}"
-    aciklama = ("İstanbul'un 39 ilçesinde cephe iskelesi kiralama, kurulum ve söküm. "
-                "Eyüpsultan merkezli ekip, Avrupa ve Anadolu yakasının tamamına hizmet.")
+    aciklama = ("İstanbul ilçeleri iskele kiralama sayfaları: 39 ilçede cephe iskelesi kurulum ve söküm. "
+                "İstanbul ilçeleri için iskele kiralama ekibimiz Eyüpsultan merkezli.")
     sema = (isletme_semasi() + sss_semasi(ILCELER_SSS) +
             ldj({"@context": "https://schema.org", "@type": "CollectionPage",
                  "name": h1, "url": ALAN + yol,

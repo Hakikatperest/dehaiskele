@@ -1565,3 +1565,35 @@ GORSEL_ALT.update({
     "cati-iskelesi":          "Çatı iskelesi ve saçak hizasındaki kenar koruma korkuluğu",
     "sahne-iskelesi":         "Etkinlik için kurulmuş sahne iskele sistemi",
 })
+
+# ── Meta description kaynakları (SEO denetimi 2026-12-22) ───────────────────
+# Kural: düz cümle (soru değil), 110-160 karakter, sayfanın hedef kelimesi 2 kez.
+# TUR_ACIKLAMA: (kısa ad, kısa özet) → build.tur_aciklama() kalıba döker:
+#   "İstanbul {kısa ad} kiralama: {özet}. İstanbul {kısa ad} kiralamada kurulum ve söküm dahil: {tel}"
+TUR_ACIKLAMA = {
+    "cephe-iskelesi": ("cephe iskelesi", "boya, mantolama, sıva ve dış cephe onarımı için"),
+    "sistem-iskele": ("sistem iskele", "düzensiz geometriye ve ağır yüke uyan modüler sistem"),
+    "kule-iskele": ("kule iskele", "tekerlekli seyyar iskele, nokta işler ve iç mekân için"),
+    "mantolama-iskelesi": ("mantolama iskelesi", "ısı yalıtımı için boşluk payıyla kurulur"),
+    "boya-badana-iskelesi": ("boya ve bakım iskelesi", "kısa süreli dış cephe boyası için"),
+    "cati-iskelesi": ("çatı iskelesi", "çatı onarımında düşmeye karşı kenar korumayla kurulur"),
+    "sahne-podyum-iskelesi": ("sahne iskelesi", "konser, açılış, fuar ve organizasyonlar için"),
+    "asma-iskele": ("asma iskele", "yüksek bloklarda çatıdan askıya alınan hareketli platform"),
+    "h-tipi-iskele": ("H tipi iskele", "çerçeve sistemli, hızlı kurulup sökülen cephe iskelesi"),
+    "flansli-iskele": ("flanşlı iskele", "flanş (rozet) diskli modüler iskele sistemi"),
+    "kamali-iskele": ("kamalı iskele", "kama bağlantılı, hızlı kurulup sökülen modüler sistem"),
+    "cuplock-iskele": ("cuplock iskele", "çanak (kupa) kilitli modüler iskele sistemi"),
+    "masa-iskele": ("masa iskele", "döşeme betonu için kat kat taşınabilen hazır masa üniteleri"),
+    "kalip-alti-iskelesi": ("kalıp altı iskelesi", "döşeme ve kiriş kalıbını taşıyan destek"),
+    "mobil-iskele": ("mobil iskele", "tekerlekli, noktalar arasında taşınabilen hafif iskele"),
+    "merdivenli-iskele": ("merdivenli iskele", "katlar arası güvenli geçiş için merdiven kulesi"),
+    "konsol-iskele": ("konsol iskele", "zemine basmadan, yapıdan uzatılan konsollara kurulur"),
+    "endustriyel-iskele": ("endüstriyel iskele", "fabrika, enerji tesisi ve rafineriler için"),
+}
+REHBER_ACIKLAMA = {
+    "iskele-kiralama-fiyatlari": "İskele kiralama fiyatları cephe metrekaresi, kira süresi, kurulum-söküm ve nakliyeyle hesaplanır. İskele kiralama fiyatlarını neyin değiştirdiğini anlattık.",
+    "iskele-is-guvenligi": "İskelede iş güvenliği: Yapı İşlerinde İSG Yönetmeliği'nin iskele hükümleri, korkuluk ve platform kuralları. İskelede iş güvenliği için iskele etiketi de burada.",
+    "iskele-kurulum-sokum-sureci": "İskele kurulum ve söküm süreci: ölçü alma, zemin hazırlığı, kat kat kurulum, teslim kontrolü. İskele kurulum ve söküm sürecinde kullanım kuralları da var.",
+    "iskele-kiralama-mi-satin-alma-mi": "İskele kiralamak ile satın almak arasındaki farkı tek seferlik iş ve sürekli şantiye için karşılaştırdık. İskele kiralamak hangi eşiğe kadar mantıklı, yazdık.",
+    "iskele-cesitleri": "İskele çeşitleri: cephe, sistem, kule, mantolama, çatı ve askılı platform karşılaştırması. İskele çeşitleri arasından iş tipine göre seçim tablosu bu rehberde.",
+}
